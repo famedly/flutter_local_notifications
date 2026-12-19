@@ -507,13 +507,9 @@ public class FlutterLocalNotificationsPlugin: NSObject, FlutterPlugin, UNUserNot
             let person = INPerson(personHandle: INPersonHandle(value: id, type: .unknown), nameComponents: nil, displayName: name,
                                   image: (sender["image"] as? FlutterStandardTypedData).map { INImage(imageData: $0.data) },
                                   contactIdentifier: nil, customIdentifier: id)
-            // No content, as Siri keeps the donation after the notification is gone
             let intent = INSendMessageIntent(recipients: nil, outgoingMessageType: .outgoingMessageText, content: nil,
                                              speakableGroupName: nil, conversationIdentifier: content.threadIdentifier,
                                              serviceName: nil, sender: person, attachments: nil)
-            let interaction = INInteraction(intent: intent, response: nil)
-            interaction.direction = .incoming
-            interaction.donate(completion: nil)
             // Fails without the Communication Notifications capability, in which case the notification is shown as usual
             if let messageContent = try? content.updating(from: intent) {
                 return messageContent

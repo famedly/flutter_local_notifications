@@ -887,7 +887,6 @@ static FlutterError *getFlutterError(NSError *error) {
                                    : nil
              contactIdentifier:nil
               customIdentifier:sender[@"id"]];
-      // No content, as Siri keeps the donation after the notification is gone
       INSendMessageIntent *intent = [[INSendMessageIntent alloc]
            initWithRecipients:nil
           outgoingMessageType:INOutgoingMessageTypeOutgoingMessageText
@@ -897,10 +896,6 @@ static FlutterError *getFlutterError(NSError *error) {
                   serviceName:nil
                        sender:person
                   attachments:nil];
-      INInteraction *interaction =
-          [[INInteraction alloc] initWithIntent:intent response:nil];
-      interaction.direction = INInteractionDirectionIncoming;
-      [interaction donateInteractionWithCompletion:nil];
       // Fails without the Communication Notifications capability, in which
       // case the notification is shown as usual
       UNNotificationContent *messageContent =
